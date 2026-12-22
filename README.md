@@ -42,14 +42,14 @@ The app splits the chat interface from the agent loop across two Python files.
 
 ```mermaid
 flowchart TD
-    A["You enter a message in Streamlit"] --> B["frontend.py sends the message to graph"]
-    B --> C["chatbot node runs Gemini 2.0 Flash"]
-    C --> D{"Did Gemini request get_weather_data?"}
-    D -->|"Yes"| E["tools node calls WeatherAPI with city name"]
-    E --> F["Weather data returns to chatbot node"]
-    F --> G["Gemini writes a plain-English weather reply"]
-    D -->|"No"| H["Gemini replies directly"]
-    G --> I["END: reply shown in chat"]
+    A["User enters<br/>a message"] --> B["frontend.py sends<br/>text to graph"]
+    B --> C["chatbot node<br/>runs Gemini"]
+    C --> D{"Needs live<br/>weather?"}
+    D -->|"Yes"| E["tools node calls<br/>get_weather_data()"]
+    E --> F["Weather data<br/>returns to state"]
+    F --> G["chatbot node<br/>writes reply"]
+    D -->|"No"| H["Gemini replies<br/>directly"]
+    G --> I["END: reply shown<br/>in Streamlit"]
     H --> I
 ```
 
